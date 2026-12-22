@@ -1,0 +1,9 @@
+# Runtime and local-only files — never commit these.
+logs/
+certs/
+bin/
+__pycache__/
+*.pyc
+*.log
+*.pid
+.env

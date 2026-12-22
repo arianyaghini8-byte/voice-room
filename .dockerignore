@@ -1,0 +1,10 @@
+# Only server.py + public/ + Dockerfile are needed in the image.
+logs/
+certs/
+bin/
+deploy/
+tests/
+__pycache__/
+*.pyc
+README.md
+*.log

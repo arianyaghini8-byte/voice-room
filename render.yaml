@@ -1,0 +1,13 @@
+# Render Blueprint — free HTTPS/WSS deployment for Voice Room.
+# Push this folder to a public GitHub repository, then open
+#   https://render.com/deploy?repo=https://github.com/<USER>/<REPO>
+# (or in the Render Dashboard: New > Blueprint). See README.md for details.
+services:
+  - type: web
+    name: voice-room
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit

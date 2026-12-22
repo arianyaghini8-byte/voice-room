@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b16">
+  <meta name="description" content="اتاق صدا — مکالمهٔ صوتی گروهی امن و بدون نصب، مستقیم در مرورگر">
+  <title>اتاق صدا | مکالمهٔ صوتی گروهی</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="bg-decor" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+  <div class="grid-lines"></div>
+</div>
+
+<!-- ============================== LOBBY ============================== -->
+<main id="view-lobby" class="view lobby">
+  <section class="lobby-card" aria-labelledby="lobby-title">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+          <path d="M10 22v4"/><path d="M17 15v18"/><path d="M24 9v30"/><path d="M31 15v18"/><path d="M38 22v4"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="lobby-title">اتاق صدا</h1>
+        <p class="brand-sub">مکالمهٔ صوتی گروهی، امن و بدون نصب</p>
+      </div>
+    </div>
+
+    <p class="tagline">یک کد اتاق بساز، دوستانت را دعوت کن و مستقیم در مرورگر صحبت کن. صدا به‌صورت نقطه‌به‌نقطه و رمزنگاری‌شده منتقل می‌شود.</p>
+
+    <form id="join-form" novalidate autocomplete="off">
+      <label class="field" for="input-name">
+        <span class="field-label">نام نمایشی</span>
+        <input id="input-name" name="name" type="text" maxlength="24" placeholder="مثلاً: علی" autocomplete="nickname" required>
+      </label>
+
+      <div class="field">
+        <label class="field-label" for="input-room">کد اتاق</label>
+        <div class="input-row">
+          <input id="input-room" name="room" type="text" maxlength="32" placeholder="مثلاً: AZADI-7" dir="ltr" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
+          <button type="button" id="btn-random-room" class="icon-btn square" title="ساخت کد تصادفی" aria-label="ساخت کد تصادفی اتاق">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+        <span class="field-hint">همان کدی که دوستانت هم وارد می‌کنند. اگر اتاق وجود نداشته باشد، ساخته می‌شود.</span>
+      </div>
+
+      <label class="field" for="input-password">
+        <span class="field-label">رمز اتاق <small>(اختیاری)</small></span>
+        <input id="input-password" name="password" type="password" maxlength="64" placeholder="برای اتاق‌های خصوصی" autocomplete="new-password">
+      </label>
+
+      <p id="lobby-error" class="form-error" role="alert" hidden></p>
+
+      <div id="mic-fallback" class="mic-fallback" hidden>
+        <p id="mic-fallback-text"></p>
+        <div class="row">
+          <button type="button" id="btn-retry-mic" class="btn ghost">تلاش دوباره</button>
+          <button type="button" id="btn-join-listen" class="btn ghost">ورود به‌عنوان شنونده</button>
+        </div>
+      </div>
+
+      <button id="btn-join" type="submit" class="btn primary big">
+        <span class="btn-label">ورود به اتاق</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <ul class="features">
+      <li>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.9 8.3-7 9.5C7.9 19.3 5 15.4 5 11V6l7-3z"/><path d="M9.2 12.2l2 2 3.6-4"/></svg>
+        <span>رمزنگاری سرتاسری DTLS-SRTP</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/></svg>
+        <span>صدای Opus با کیفیت بالا و تأخیر کم</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span>بدون نصب، بدون ثبت‌نام، بدون وابستگی</span>
+      </li>
+    </ul>
+  </section>
+  <footer class="lobby-foot">صدا مستقیماً بین مرورگرها رد و بدل می‌شود؛ سرور فقط نقش واسط اتصال را دارد.</footer>
+</main>
+
+<!-- ============================== CALL ============================== -->
+<main id="view-call" class="view call chat-open" hidden>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M10 22v4"/><path d="M17 15v18"/><path d="M24 9v30"/><path d="M31 15v18"/><path d="M38 22v4"/></svg>
+      </span>
+      <span class="topbar-title">اتاق صدا</span>
+    </div>
+
+    <div class="room-chip" title="کد اتاق">
+      <span class="room-chip-label">اتاق</span>
+      <code id="room-code-label" dir="ltr">—</code>
+      <button id="btn-copy-link" class="icon-btn tiny" title="کپی لینک دعوت" aria-label="کپی لینک دعوت">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 013 13.5v-9A1.5 1.5 0 014.5 3h9A1.5 1.5 0 0115 4.5V5"/></svg>
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="conn-status" class="conn-status" data-state="connecting"><i></i><span id="conn-status-text">در حال اتصال…</span></span>
+      <span class="peer-count" title="نفرات حاضر"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.2 2.9-5 6-5s5.4 1.8 6 5"/><path d="M16 5.3a3 3 0 010 5.4"/><path d="M18.2 14.8c1.7.7 2.9 2.3 3.3 4.7"/></svg><span id="peer-count-label">۱</span></span>
+      <button id="btn-leave-top" class="btn danger small">خروج</button>
+    </div>
+  </header>
+
+  <div id="reconnect-banner" class="banner" role="status" hidden>
+    <span class="spinner dark" aria-hidden="true"></span>
+    <span id="reconnect-text">اتصال به سرور قطع شد — در حال تلاش برای اتصال دوباره…</span>
+  </div>
+
+  <div class="call-body">
+    <section class="stage" aria-label="افراد حاضر">
+      <div id="participants" class="participants"></div>
+    </section>
+
+    <aside id="chat-panel" class="chat-panel" aria-label="گفتگوی متنی">
+      <header class="chat-head">
+        <h2>گفتگوی متنی</h2>
+        <button id="btn-close-chat" class="icon-btn tiny" title="بستن گفتگو" aria-label="بستن گفتگو">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <input id="chat-input" type="text" maxlength="500" placeholder="پیامی بنویسید…" aria-label="متن پیام" enterkeyhint="send">
+        <button type="submit" class="btn primary small" aria-label="ارسال پیام">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <div id="forced-mute-note" class="forced-note" role="status" hidden>
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9v3a3 3 0 005.1 2.1M15 10.5V5a3 3 0 00-5.7-1.3"/><path d="M5 10v2a7 7 0 0011.5 5.4M19 10v2a7 7 0 01-.6 2.8"/><path d="M12 19v3"/><path d="M4 4l16 16"/></svg>
+    توسط میزبان بی‌صدا شده‌اید
+  </div>
+
+  <footer class="controlbar" role="toolbar" aria-label="کنترل‌های تماس">
+    <button id="btn-mic" class="ctrl mic" type="button" title="قطع/وصل میکروفن (M)" aria-label="قطع یا وصل میکروفن" aria-pressed="true">
+      <svg class="ic ic-mic-on" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5 10.5v1.5a7 7 0 0014 0v-1.5"/><path d="M12 19v2.5"/></svg>
+      <svg class="ic ic-mic-off" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9v3.5a3 3 0 004.8 2.4M15 11V5.5a3 3 0 00-5.6-1.4"/><path d="M5 10.5v1.5a7 7 0 0011.3 5.5M19 10.5v1.5a7 7 0 01-.7 3.1"/><path d="M12 19v2.5"/><path d="M4 4l16 16"/></svg>
+      <span class="ctrl-label">میکروفن</span>
+    </button>
+
+    <button id="btn-deafen" class="ctrl" type="button" title="قطع صدای اتاق (D)" aria-label="قطع یا وصل صدای اتاق" aria-pressed="false">
+      <svg class="ic ic-deafen-on" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/></svg>
+      <svg class="ic ic-deafen-off" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5V12a6.5 6.5 0 0111-4.7M18.5 10.5V12"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M4 4l16 16"/></svg>
+      <span class="ctrl-label">صدا</span>
+    </button>
+
+    <button id="btn-devices" class="ctrl" type="button" title="تنظیمات میکروفن و صدا" aria-label="تنظیمات میکروفن و صدا" aria-haspopup="true" aria-expanded="false">
+      <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      <span class="ctrl-label">تنظیمات</span>
+    </button>
+
+    <button id="btn-chat" class="ctrl chat-toggle" type="button" title="گفتگوی متنی" aria-label="نمایش گفتگوی متنی" aria-pressed="true">
+      <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 01-10.9 6.7L4 19.5l1.4-5A7.5 7.5 0 1120.5 11.5z"/></svg>
+      <span class="ctrl-label">گفتگو</span>
+      <span id="chat-badge" class="badge-count" hidden>۰</span>
+    </button>
+
+    <span class="ctrl-sep" aria-hidden="true"></span>
+
+    <button id="btn-leave" class="ctrl danger" type="button" title="خروج از اتاق" aria-label="خروج از اتاق">
+      <svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3.5A1.5 1.5 0 0120 5.5v13a1.5 1.5 0 01-1.5 1.5H15"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>
+      <span class="ctrl-label">خروج</span>
+    </button>
+  </footer>
+
+  <div id="device-popover" class="popover" role="dialog" aria-label="تنظیمات میکروفن و صدا" hidden>
+    <div class="popover-head">
+      <strong>تنظیمات صدا</strong>
+      <button id="btn-close-devices" class="icon-btn tiny" aria-label="بستن تنظیمات">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <label class="pop-field" for="select-mic">
+      <span>میکروفن</span>
+      <select id="select-mic"></select>
+    </label>
+    <label class="pop-field" for="input-volume">
+      <span>بلندی صدای اتاق <output id="volume-output" for="input-volume">۱۰۰٪</output></span>
+      <input id="input-volume" type="range" min="0" max="100" step="5" value="100">
+    </label>
+    <p class="pop-hint">اگر صدای خودت را از بلندگو می‌شنوی از هدست استفاده کن یا صدای اتاق را کم کن.</p>
+  </div>
+</main>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<div id="audio-sink" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
