@@ -176,7 +176,7 @@ powershell -ExecutionPolicy Bypass -File deploy\stop.ps1      # توقف
 ## ☁️ استقرار ابری رایگان (Render)
 
 > **🚀 نسخهٔ آنلاین:** <https://voice-room-6cha.onrender.com> — روی Render رایگان (منطقهٔ فرانکفورت) مستقر است و با آزمون دو مرورگری `python tests\verify_public.py https://voice-room-6cha.onrender.com` تأیید شد (بستر امن HTTPS، سیگنالینگ WSS، صدای WebRTC دوطرفه و گفتگو ✅).
-> **مخزن منبع:** <https://github.com/arianyaghini8-byte/voice-room> — هر push روی شاخهٔ `main` به‌طور خودکار روی Render مستقر می‌شود.
+> **مخزن منبع:** <https://github.com/arianyaghini8-byte/voice-room> — پس از هر تغییر، فایل‌ها را با `deploy\publish-github.ps1` آپلود کنید و سپس با `deploy\render-deploy.ps1` (یا دکمهٔ **Manual Deploy** در داشبورد Render) استقرار را به‌روز کنید.
 > اگر مدتی به سرویس سر نزنید، Render آن را خواب می‌کند و اولین بازدید بعدی حدود ۱ دقیقه طول می‌کشد تا دوباره بالا بیاید.
 
 برای استفادهٔ اینترنتی و پایدار (بدون درگیربودن با IP خانگی، فایروال یا تونل‌های ناپایدار)، پروژه برای **Render** آماده شده است: سرویس وب رایگان با **HTTPS/WSS خودکار**، پشتیبانی از WebSocket و امکان اتصال از ایران. فایل‌های لازم در ریشهٔ پروژه هستند:
@@ -222,7 +222,7 @@ Remove-Item Env:\RENDER_API_KEY
 python tests\verify_public.py https://voice-room-6cha.onrender.com
 ```
 
-اگر مخزن را بعداً تغییر دادید، با هر push (یا اجرای دوبارهٔ `publish-github.ps1` که فایل‌های تغییریافته را کامیت می‌کند) Render به‌صورت خودکار دوباره مستقر می‌کند.
+اگر مخزن را بعداً تغییر دادید، `publish-github.ps1` را دوباره اجرا کنید و بعد `render-deploy.ps1` را (یا **Manual Deploy** در داشبورد Render) تا نسخهٔ جدید مستقر شود. (مخزن از نوع Public Git Repository است و ممکن است با push خودکار مستقر نشود.)
 
 ### نکته‌ها و محدودیت‌های طرح رایگان Render
 
